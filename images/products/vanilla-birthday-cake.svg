@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="vb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#ECE0D1"/>
+    </linearGradient>
+    <radialGradient id="vb-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5C4435" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#5C4435" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#vb-bg)"/>
+  <ellipse cx="400" cy="482" rx="230" ry="34" fill="url(#vb-shadow)"/>
+  <!-- Pedestal -->
+  <path d="M342 436h116l16 44H326l16-44z" fill="#DFD1C2" stroke="#C8B6A3" stroke-width="2"/>
+  <ellipse cx="400" cy="430" rx="205" ry="25" fill="#FFFDF9" stroke="#D9CBB9" stroke-width="2"/>
+  <!-- Vanilla Bean Buttercream Cake -->
+  <rect x="248" y="255" width="304" height="170" rx="22" fill="#FFF8EE" stroke="#EBDDCA" stroke-width="2"/>
+  <!-- Subtle Vanilla Bean Specks -->
+  <g fill="#7D5E47" opacity="0.45">
+    <circle cx="290" cy="310" r="1.6"/><circle cx="340" cy="340" r="1.4"/><circle cx="420" cy="300" r="1.7"/>
+    <circle cx="480" cy="360" r="1.5"/><circle cx="515" cy="315" r="1.6"/><circle cx="310" cy="380" r="1.5"/>
+    <circle cx="385" cy="390" r="1.6"/><circle cx="450" cy="330" r="1.4"/><circle cx="500" cy="395" r="1.5"/>
+  </g>
+  <!-- Top Frosting Surface -->
+  <ellipse cx="400" cy="256" rx="152" ry="30" fill="#FFFDF9" stroke="#EBDDCA" stroke-width="2"/>
+  <!-- Piped Pearl Rim -->
+  <g fill="#FFF4E3" stroke="#E5D2BA" stroke-width="1.5">
+    <circle cx="268" cy="256" r="10"/><circle cx="292" cy="242" r="10"/><circle cx="322" cy="233" r="10"/>
+    <circle cx="358" cy="228" r="10"/><circle cx="400" cy="226" r="10"/><circle cx="442" cy="228" r="10"/>
+    <circle cx="478" cy="233" r="10"/><circle cx="508" cy="242" r="10"/><circle cx="532" cy="256" r="10"/>
+    <circle cx="268" cy="422" r="8"/><circle cx="296" cy="426" r="8"/><circle cx="328" cy="429" r="8"/>
+    <circle cx="364" cy="431" r="8"/><circle cx="400" cy="432" r="8"/><circle cx="436" cy="431" r="8"/>
+    <circle cx="472" cy="429" r="8"/><circle cx="504" cy="426" r="8"/><circle cx="532" cy="422" r="8"/>
+  </g>
+  <!-- Dried Rose Petals & Pistachio Crown -->
+  <g>
+    <ellipse cx="348" cy="252" rx="14" ry="7" transform="rotate(-12 348 252)" fill="#B8445A"/>
+    <ellipse cx="374" cy="246" rx="11" ry="6" transform="rotate(8 374 246)" fill="#9E2D45"/>
+    <ellipse cx="430" cy="248" rx="13" ry="6" transform="rotate(14 430 248)" fill="#8FA35B"/>
+    <ellipse cx="456" cy="254" rx="11" ry="5" transform="rotate(-18 456 254)" fill="#7A8F49"/>
+    <circle cx="412" cy="256" r="4" fill="#A6B86E"/>
+    <circle cx="386" cy="258" r="4" fill="#C9596E"/>
+  </g>
+  <!-- Beeswax Birthday Candle -->
+  <rect x="394" y="156" width="12" height="90" rx="5" fill="#E8B88B"/>
+  <path d="M400 116c7 12 10 21 6 30-2.5 5-6 7-6 7s-3.5-2-6-7c-4-9-1-18 6-30z" fill="#E69238"/>
+  <path d="M400 130c3.5 6 5 11 3 15.5-1.2 2.5-3 3.5-3 3.5s-1.8-1-3-3.5c-2-4.5-.5-9.5 3-15.5z" fill="#FFF3C4"/>
+</svg>

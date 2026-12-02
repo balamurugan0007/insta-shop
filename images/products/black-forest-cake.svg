@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EFE7"/>
+      <stop offset="100%" stop-color="#E7D8C9"/>
+    </linearGradient>
+    <radialGradient id="bf-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34251F" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34251F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bf-bg)"/>
+  <ellipse cx="400" cy="470" rx="240" ry="38" fill="url(#bf-shadow)"/>
+  <!-- Ceramic Cake Pedestal -->
+  <path d="M330 430h140l14 42H316l14-42z" fill="#EAE1D6" stroke="#D1C2B2" stroke-width="2"/>
+  <ellipse cx="400" cy="422" rx="215" ry="26" fill="#FBF7F2" stroke="#D9CBB9" stroke-width="2"/>
+  <!-- Cake Body: Layered Dark Chocolate & Cream -->
+  <rect x="235" y="255" width="330" height="162" rx="18" fill="#3E241C"/>
+  <!-- Whipped Cream Layers -->
+  <rect x="235" y="295" width="330" height="24" fill="#FFF8F0"/>
+  <rect x="235" y="352" width="330" height="24" fill="#FFF8F0"/>
+  <!-- Cherry Compote Glimpse -->
+  <rect x="235" y="319" width="330" height="10" fill="#8E1F32"/>
+  <!-- Top Whipped Cream Surface -->
+  <ellipse cx="400" cy="256" rx="165" ry="32" fill="#FFFDF9"/>
+  <!-- Chocolate Shavings -->
+  <g fill="#4E2B20" opacity="0.85">
+    <path d="M320 250l18-7 6 8-19 6z"/>
+    <path d="M370 246l22-5 4 9-20 5z"/>
+    <path d="M420 252l19-8 7 8-18 8z"/>
+    <path d="M350 264l24-4 3 8-22 4z"/>
+    <path d="M405 266l21-6 5 8-20 6z"/>
+    <path d="M460 256l16-6 6 7-16 6z"/>
+  </g>
+  <!-- Piped Cream Rosettes & Glossy Cherries -->
+  <g>
+    <circle cx="290" cy="248" r="20" fill="#FFF9F2" stroke="#EFE4D6" stroke-width="2"/>
+    <circle cx="342" cy="236" r="20" fill="#FFF9F2" stroke="#EFE4D6" stroke-width="2"/>
+    <circle cx="400" cy="232" r="22" fill="#FFF9F2" stroke="#EFE4D6" stroke-width="2"/>
+    <circle cx="458" cy="236" r="20" fill="#FFF9F2" stroke="#EFE4D6" stroke-width="2"/>
+    <circle cx="510" cy="248" r="20" fill="#FFF9F2" stroke="#EFE4D6" stroke-width="2"/>
+    <!-- Cherries -->
+    <circle cx="290" cy="236" r="13" fill="#9E1B32"/>
+    <circle cx="342" cy="224" r="13" fill="#8C152B"/>
+    <circle cx="400" cy="218" r="14" fill="#9E1B32"/>
+    <circle cx="458" cy="224" r="13" fill="#8C152B"/>
+    <circle cx="510" cy="236" r="13" fill="#9E1B32"/>
+    <!-- Cherry Highlights -->
+    <circle cx="286" cy="232" r="3" fill="#FFD6DC" opacity="0.8"/>
+    <circle cx="338" cy="220" r="3" fill="#FFD6DC" opacity="0.8"/>
+    <circle cx="396" cy="213" r="3.5" fill="#FFD6DC" opacity="0.8"/>
+    <circle cx="454" cy="220" r="3" fill="#FFD6DC" opacity="0.8"/>
+    <circle cx="506" cy="232" r="3" fill="#FFD6DC" opacity="0.8"/>
+    <!-- Stems -->
+    <path d="M290 223c-4-16 2-28 10-34" fill="none" stroke="#5A6B3C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M342 211c-2-18 4-30 12-36" fill="none" stroke="#5A6B3C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M400 204c2-20 8-32 16-38" fill="none" stroke="#5A6B3C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M458 211c4-18 10-28 16-34" fill="none" stroke="#5A6B3C" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M510 223c5-16 11-26 17-31" fill="none" stroke="#5A6B3C" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

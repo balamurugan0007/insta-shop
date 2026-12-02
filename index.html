@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- Core SEO (hydrated dynamically from config.js on load) -->
+  <title>Sweet Crumbs | Homemade Cakes &amp; Desserts in Anna Nagar, Chennai</title>
+  <meta name="description" content="Order freshly baked homemade cakes, eggless truffles, fudgy brownies, and gourmet cupcakes in Anna Nagar, Chennai via WhatsApp." />
+  <link id="meta-canonical" rel="canonical" href="" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sweet Crumbs | Homemade Cakes &amp; Desserts in Anna Nagar, Chennai" />
+  <meta property="og:description" content="Order freshly baked homemade cakes, eggless truffles, fudgy brownies, and gourmet cupcakes in Anna Nagar, Chennai via WhatsApp." />
+  <meta property="og:image" content="./images/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sweet Crumbs | Homemade Cakes &amp; Desserts in Anna Nagar, Chennai" />
+  <meta name="twitter:description" content="Order freshly baked homemade cakes, eggless truffles, fudgy brownies, and gourmet cupcakes in Anna Nagar, Chennai via WhatsApp." />
+  <meta name="twitter:image" content="./images/og-image.jpg" />
+
+  <!-- PWA & Mobile Browser Theme -->
+  <meta id="meta-theme-color" name="theme-color" content="#A65D45" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sweet Crumbs" />
+  <link id="meta-favicon" rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Optional Typography Enhancement (fully functional offline via system & Tamil font fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#menu-section" id="skip-link">Skip to menu</a>
+
+  <!-- Offline Connectivity Notice (shown automatically when offline) -->
+  <div id="offline-banner" class="status-strip status-strip--warn" role="status" aria-live="polite" hidden>
+    <div class="container status-strip__inner">
+      <span id="offline-banner-text"></span>
+    </div>
+  </div>
+
+  <!-- Configuration Health Notice (only shown if config.js is missing or invalid) -->
+  <div id="config-error-banner" class="status-strip status-strip--error" role="alert" hidden>
+    <div class="container status-strip__inner">
+      <strong id="config-error-title"></strong>
+      <span id="config-error-text"></span>
+    </div>
+  </div>
+
+  <!-- Dismissible Promotional Announcement Banner -->
+  <div id="announcement-bar" class="announcement" role="region" aria-label="Store announcement" hidden>
+    <div class="container announcement__inner">
+      <p id="announcement-text" class="announcement__text"></p>
+      <button type="button" id="announcement-dismiss" class="announcement__close" aria-label="Dismiss announcement">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Clean 3-Zone Top Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <!-- Zone 1: Single-line Brand Wordmark -->
+      <a href="#top" class="brand-wordmark" id="header-brand"></a>
+
+      <!-- Zone 2: Clean Desktop Navigation Links -->
+      <nav class="site-nav" aria-label="Primary navigation" id="site-nav">
+        <a href="#menu-section" class="site-nav__link" data-i18n="navMenu">Menu</a>
+        <a href="#how-to-order-section" class="site-nav__link" data-i18n="navHowToOrder">How to Order</a>
+        <a href="#delivery-section" class="site-nav__link" data-i18n="navDelivery">Delivery</a>
+        <a href="#faq-section" class="site-nav__link" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <!-- Zone 3: Single Primary Action (Shopping Bag) -->
+      <div class="header__action">
+        <button type="button" id="header-cart-btn" class="btn-bag" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span data-i18n="openCart">Bag</span>
+          <span id="header-cart-count" class="btn-bag__count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Storefront Utility Bar (Non-sticky: Location, Language EN/தமிழ், Theme, PWA Install) -->
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <p class="utility-bar__meta" id="utility-location-hours"></p>
+        <div class="utility-bar__controls">
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-switch__btn" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+          </div>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Switch colour theme">
+            <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button type="button" id="pwa-install-btn" class="btn-install" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="pwa-install-label">Install App</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section B: Hero / Shop Profile -->
+    <section id="hero-section" class="hero" aria-labelledby="hero-shop-name">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__identity">
+            <div id="hero-logo" class="hero__logo" aria-hidden="true"></div>
+            <div>
+              <h1 id="hero-shop-name" class="hero__title"></h1>
+              <p id="hero-area" class="hero__location"></p>
+            </div>
+          </div>
+
+          <p id="hero-tagline" class="hero__tagline"></p>
+          <p id="hero-badges" class="hero__meta-line"></p>
+
+          <div class="hero__primary-actions">
+            <a href="#menu-section" class="btn btn--primary" id="hero-browse-btn" data-i18n="browseMenu">Browse Menu</a>
+            <a href="#" class="btn btn--secondary" id="hero-whatsapp-btn" target="_blank" rel="noopener noreferrer" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span data-i18n="orderOnWhatsApp">Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="hero__channels" id="hero-channels">
+            <a href="#" class="channel-link" id="hero-instagram-btn" target="_blank" rel="noopener noreferrer" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span data-i18n="instagram">Instagram</span>
+            </a>
+            <a href="#" class="channel-link" id="hero-maps-btn" target="_blank" rel="noopener noreferrer" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-i18n="directions">Directions</span>
+            </a>
+            <a href="#" class="channel-link" id="hero-phone-btn" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span data-i18n="callUs">Call</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__media" id="hero-media" hidden>
+          <img id="hero-image" src="" alt="" width="800" height="600" decoding="async" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Section C, D, E: Product Categories, Search & Catalogue Grid -->
+    <section id="menu-section" class="section" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="menu-heading" class="section-title" data-i18n="menuHeading">Fresh From Our Kitchen</h2>
+          <p class="section-subtitle" data-i18n="menuSubheading"></p>
+        </div>
+
+        <div class="catalogue-controls">
+          <!-- Category Filter Tabs -->
+          <div id="categories-wrapper" class="categories-scroll">
+            <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Product categories"></div>
+          </div>
+
+          <!-- Search Input -->
+          <div class="search-row">
+            <div class="search-box">
+              <svg class="search-box__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="product-search"
+                class="search-box__input"
+                autocomplete="off"
+                aria-label="Search products"
+              />
+              <button type="button" id="search-clear-btn" class="search-box__clear" aria-label="Clear search" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <p id="results-count" class="results-count" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="product-grid"></div>
+
+        <!-- Empty Search / Catalogue Fallback -->
+        <div id="products-empty" class="empty-state" hidden>
+          <h3 id="products-empty-title" class="empty-state__title"></h3>
+          <p id="products-empty-hint" class="empty-state__hint"></p>
+          <button type="button" id="empty-clear-search-btn" class="btn btn--secondary" data-i18n="clearSearch" hidden>Clear search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section I: How to Order -->
+    <section id="how-to-order-section" class="section section--tinted" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="how-heading" class="section-title" data-i18n="howToOrderHeading">How Ordering Works</h2>
+          <p class="section-subtitle" data-i18n="howToOrderSubheading"></p>
+        </div>
+        <ol id="how-to-order-list" class="steps-grid"></ol>
+      </div>
+    </section>
+
+    <!-- Section J: Testimonials (Clearly labelled demo notices when applicable) -->
+    <section id="testimonials-section" class="section" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="testimonials-heading" class="section-title" data-i18n="testimonialsHeading">Customer Notes</h2>
+          <p class="section-subtitle" data-i18n="testimonialsSubheading"></p>
+          <p id="testimonials-sample-notice" class="sample-notice" hidden></p>
+        </div>
+        <div id="testimonials-grid" class="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section L: Delivery Areas, Charges, Hours & Store Policies -->
+    <section id="delivery-section" class="section section--tinted" aria-labelledby="delivery-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="delivery-heading" class="section-title" data-i18n="deliveryHeading">Delivery &amp; Store Policies</h2>
+          <p id="delivery-notes" class="section-subtitle"></p>
+        </div>
+
+        <div class="delivery-grid">
+          <div class="info-panel">
+            <h3 class="info-panel__title" data-i18n="deliveryAreasTitle">Delivery Areas &amp; Charges</h3>
+            <div id="delivery-summary-stats" class="delivery-stats"></div>
+            <ul id="delivery-areas-list" class="kv-list"></ul>
+          </div>
+
+          <div class="info-panel">
+            <h3 class="info-panel__title" data-i18n="hoursTitle">Business Hours</h3>
+            <ul id="business-hours-list" class="kv-list"></ul>
+          </div>
+
+          <div class="info-panel info-panel--wide">
+            <h3 class="info-panel__title" data-i18n="policiesTitle">Ordering Policies</h3>
+            <div id="policies-list" class="policies-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section K: FAQ Accordion -->
+    <section id="faq-section" class="section" aria-labelledby="faq-heading">
+      <div class="container container--narrow">
+        <div class="section-header">
+          <h2 id="faq-heading" class="section-title" data-i18n="faqHeading">Frequently Asked Questions</h2>
+          <p class="section-subtitle" data-i18n="faqSubheading"></p>
+        </div>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section M: Footer -->
+  <footer id="footer-section" class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p id="footer-shop-name" class="footer__title"></p>
+        <p id="footer-area" class="footer__text"></p>
+        <p id="footer-demo-notice" class="footer__demo-note" hidden></p>
+      </div>
+      <div class="footer__links">
+        <p class="footer__heading" data-i18n="contactHeading">Connect</p>
+        <div id="footer-contact-links" class="footer__link-list"></div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p id="footer-copyright" class="footer__legal"></p>
+      <p id="footer-developer" class="footer__credit"></p>
+    </div>
+  </footer>
+
+  <!-- Persistent Mobile Bottom Cart Bar -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
+    <div class="mobile-cart-bar__inner">
+      <div class="mobile-cart-bar__summary">
+        <span id="mobile-cart-count" class="mobile-cart-bar__count"></span>
+        <span id="mobile-cart-subtotal" class="mobile-cart-bar__total"></span>
+      </div>
+      <button type="button" id="mobile-cart-open-btn" class="btn btn--primary btn--compact" data-i18n="viewCart">View Bag</button>
+    </div>
+  </div>
+
+  <!-- Section H: Floating WhatsApp Button -->
+  <a
+    id="floating-whatsapp"
+    class="floating-wa"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    hidden
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+  </a>
+
+  <!-- Section F & G: Accessible Shopping Cart & WhatsApp Checkout Drawer -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="cart-drawer__header">
+      <h2 id="cart-drawer-title" class="cart-drawer__title" data-i18n="cartTitle">Your Order Bag</h2>
+      <button type="button" id="cart-close-btn" class="icon-btn" aria-label="Close bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer__body">
+      <!-- Empty Cart View -->
+      <div id="cart-empty" class="cart-empty" hidden>
+        <p class="cart-empty__title" data-i18n="cartEmptyTitle"></p>
+        <p class="cart-empty__hint" data-i18n="cartEmptyHint"></p>
+        <button type="button" id="cart-continue-btn" class="btn btn--secondary" data-i18n="continueBrowsing"></button>
+      </div>
+
+      <!-- Populated Cart + Checkout -->
+      <div id="cart-content" hidden>
+        <ul id="cart-items-list" class="cart-items"></ul>
+
+        <!-- Minimum Order / Free Delivery Dynamic Feedback -->
+        <div id="cart-threshold-msg" class="cart-notice" role="status" hidden></div>
+
+        <!-- Totals Summary -->
+        <div class="cart-totals">
+          <div class="cart-totals__row">
+            <span data-i18n="subtotal">Subtotal</span>
+            <span id="cart-subtotal-val" class="tabular-nums"></span>
+          </div>
+          <div class="cart-totals__row">
+            <span data-i18n="deliveryCharge">Delivery</span>
+            <span id="cart-delivery-val" class="tabular-nums"></span>
+          </div>
+          <div class="cart-totals__row cart-totals__row--grand">
+            <span data-i18n="grandTotal">Estimated Total</span>
+            <span id="cart-grand-val" class="tabular-nums"></span>
+          </div>
+        </div>
+
+        <!-- Customer Checkout Form -->
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <h3 class="checkout-form__heading" data-i18n="checkoutHeading">Delivery Details</h3>
+
+          <div class="form-field">
+            <label for="customer-name" class="form-label" data-i18n="fieldName">Your Name</label>
+            <input type="text" id="customer-name" name="name" class="form-input" required autocomplete="name" maxlength="80" />
+            <p class="form-error" id="err-name" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="delivery-area" class="form-label" data-i18n="fieldArea">Delivery Area</label>
+            <select id="delivery-area" name="area" class="form-input" required></select>
+            <p class="form-error" id="err-area" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field" id="address-field-group">
+            <label for="customer-address" class="form-label" data-i18n="fieldAddress">Full Address &amp; Landmark</label>
+            <textarea id="customer-address" name="address" class="form-input form-textarea" rows="2" maxlength="220"></textarea>
+            <p class="form-error" id="err-address" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="delivery-date" class="form-label" data-i18n="fieldDate">Preferred Delivery Date</label>
+            <input type="date" id="delivery-date" name="date" class="form-input" required />
+            <p class="form-error" id="err-date" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="order-notes" class="form-label" data-i18n="fieldNotes">Cake Message / Eggless / Notes</label>
+            <textarea id="order-notes" name="notes" class="form-input form-textarea" rows="2" maxlength="240"></textarea>
+          </div>
+
+          <div id="checkout-form-error" class="form-alert form-alert--error" role="alert" hidden></div>
+          <div id="checkout-form-info" class="form-alert form-alert--info" role="status" hidden></div>
+
+          <button type="submit" id="place-order-btn" class="btn btn--primary btn--full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span data-i18n="placeOrderBtn">Send Order on WhatsApp</span>
+          </button>
+
+          <p class="checkout-disclaimer" data-i18n="orderDisclaimer"></p>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- iOS Safari PWA Install Guide Modal -->
+  <div id="ios-guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ios-guide-title" hidden>
+    <div class="modal-card">
+      <h3 id="ios-guide-title" class="modal-card__title" data-i18n="iosGuideTitle">Install on iPhone / iPad</h3>
+      <p class="modal-card__text" data-i18n="iosGuideStep1"></p>
+      <p class="modal-card__text" data-i18n="iosGuideStep2"></p>
+      <button type="button" id="ios-guide-close" class="btn btn--secondary btn--full" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- Live Screen-Reader Announcement Region -->
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div style="max-width:560px;margin:48px auto;padding:24px;font-family:system-ui,sans-serif;border:1px solid #d9c8bb;border-radius:12px;">
+      <h1>JavaScript is required</h1>
+      <p>Please enable JavaScript in your browser settings to view the product menu and place WhatsApp orders.</p>
+    </div>
+  </noscript>
+
+  <!-- Data & Application Scripts (classic defer works on file:// and all static hosts) -->
+  <script src="./config.js" defer></script>
+  <script src="./products.js" defer></script>
+  <!-- Optional Google Sheets CSV loader (dormant unless CONFIG.googleSheets.enabled = true) -->
+  <script src="./google-sheets-products.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

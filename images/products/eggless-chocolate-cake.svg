@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="ec-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EDE4"/>
+      <stop offset="100%" stop-color="#E4D3C2"/>
+    </linearGradient>
+    <linearGradient id="ec-ganache" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A271B"/>
+      <stop offset="100%" stop-color="#2D160F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#ec-bg)"/>
+  <ellipse cx="400" cy="472" rx="225" ry="34" fill="#34251F" opacity="0.16"/>
+  <!-- Stoneware Plate -->
+  <ellipse cx="400" cy="442" rx="220" ry="30" fill="#F8F2EA" stroke="#D5C4B2" stroke-width="2.5"/>
+  <!-- Rich Eggless Chocolate Sponge Base -->
+  <rect x="242" y="264" width="316" height="174" rx="20" fill="url(#ec-ganache)"/>
+  <!-- Glossy Ganache Drips -->
+  <path d="M242 276h316v28c-14 0-16 32-28 32s-16-24-28-24-16 42-30 42-16-36-28-36-18 28-32 28-16-34-30-34-18 46-32 46-14-36-28-36-18 24-30 24-16-28-30-28-14 20-20 20v-42z" fill="#28120B"/>
+  <!-- Top Ganache Glaze -->
+  <ellipse cx="400" cy="264" rx="158" ry="32" fill="#3E1F15"/>
+  <ellipse cx="385" cy="256" rx="110" ry="18" fill="#5A3224" opacity="0.45"/>
+  <!-- Hazelnut & Gold Leaf Garnish -->
+  <g>
+    <circle cx="355" cy="256" r="14" fill="#A65D45"/>
+    <circle cx="388" cy="248" r="16" fill="#8C4832"/>
+    <circle cx="424" cy="252" r="15" fill="#A65D45"/>
+    <circle cx="452" cy="262" r="12" fill="#783B28"/>
+    <path d="M376 238l14-6 8 10-16 6z" fill="#E8B88B"/>
+    <path d="M416 242l12-5 6 9-13 4z" fill="#E8B88B"/>
+  </g>
+</svg>

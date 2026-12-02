@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="pc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F9F2EA"/>
+      <stop offset="100%" stop-color="#EADAC8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#pc-bg)"/>
+  <ellipse cx="400" cy="480" rx="236" ry="34" fill="#34251F" opacity="0.16"/>
+  <!-- Square Celebration Board -->
+  <path d="M180 436l64-44h312l64 44-42 36H222l-42-36z" fill="#E5D5C3" stroke="#CBB7A1" stroke-width="2"/>
+  <!-- Square Frosted Photo Cake -->
+  <path d="M230 330h340v108H230z" fill="#FFFDF9" stroke="#E4D6C4" stroke-width="2"/>
+  <!-- Top Perspective Surface -->
+  <path d="M230 330l58-92h224l58 92H230z" fill="#FFF9F1" stroke="#E4D6C4" stroke-width="2"/>
+  <!-- Edible Wafer Photo Frame Inset -->
+  <path d="M286 314l42-64h144l42 64H286z" fill="#F3E5D5" stroke="#A65D45" stroke-width="3"/>
+  <!-- Minimalist Celebration Mountain/Sun Motif representing Custom Print -->
+  <circle cx="378" cy="272" r="12" fill="#E8B88B"/>
+  <path d="M312 306l36-28 28 20 34-30 48 38H312z" fill="#A65D45" opacity="0.72"/>
+  <!-- Piped Rosette Trim -->
+  <g fill="#E8B88B" opacity="0.9">
+    <circle cx="248" cy="330" r="8"/><circle cx="282" cy="330" r="8"/><circle cx="316" cy="330" r="8"/>
+    <circle cx="350" cy="330" r="8"/><circle cx="384" cy="330" r="8"/><circle cx="418" cy="330" r="8"/>
+    <circle cx="452" cy="330" r="8"/><circle cx="486" cy="330" r="8"/><circle cx="520" cy="330" r="8"/>
+    <circle cx="552" cy="330" r="8"/>
+  </g>
+</svg>
